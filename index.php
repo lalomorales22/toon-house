@@ -6703,12 +6703,12 @@ function drawAscii(g, W, H, T, P, matrix) {
 
 /* ── body ── */
 const UA = 78, FA = 72;   // upper arm, forearm
-function ik(sd, x, y, tx, ty) {   // shoulder (x, y) → shoulder/elbow angles that put the hand at (tx, ty); picks the lower elbow
+function ik(sd, x, y, tx, ty) {   // shoulder (x, y) → shoulder/elbow angles that put the hand at (tx, ty); picks the outward elbow (elbow flares away from the body, never tucked across it)
   let dx = (tx - x) * sd, dy = ty - y, d = Math.hypot(dx, dy) || 1;
   const mx = UA + FA - 1, mn = Math.abs(UA - FA) + 4;
   if (d > mx) { dx *= mx / d; dy *= mx / d; d = mx; } else if (d < mn) { dx *= mn / d; dy *= mn / d; d = mn; }
   const phi = Math.atan2(dx, dy), al = Math.acos(Math.max(-1, Math.min(1, (UA * UA + d * d - FA * FA) / (2 * UA * d))));
-  const sh = Math.cos(phi + al) > Math.cos(phi - al) ? phi + al : phi - al;
+  const sh = Math.sin(phi + al) > Math.sin(phi - al) ? phi + al : phi - al;
   const ex = Math.sin(sh) * UA, ey = Math.cos(sh) * UA;
   return {sh, el: Math.atan2(dx - ex, dy - ey) - sh};
 }
